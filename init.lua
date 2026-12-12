@@ -1,10 +1,12 @@
 hs.loadSpoon("EmmyLua")
 local apps = require("apps")
+local clipboard = require("clipboard")
 local key = require("key")
 local window = require("window")
 
 hs.hotkey.bind(key.hyperShift, "r", hs.reload)
 hs.hotkey.bind({ "cmd", "alt" }, "l", hs.caffeinate.lockScreen)
+hs.hotkey.bind(key.hyper, "c", clipboard.open)
 
 apps.bindApps(key.hyper, {
 	E = "Finder",
@@ -13,13 +15,13 @@ apps.bindApps(key.hyper, {
 	D = "Discord",
 	S = "Music",
 	T = "Messages",
-	Return = "Ghostty",
+	Return = "Rex",
 	["1"] = "1Password",
 	[","] = "System Settings",
 })
 
 apps.bindApps(key.hyperShift, {
-	Return = "Herdr",
+	Return = "Ghostty",
 })
 
 window.gaps = { inner = 10, outer = 12 }
@@ -30,5 +32,8 @@ window.bindUnits(key.hyper, {
 window.bindCycles(key.hyper, {
 	H = { "left", "leftThird", "leftTwoThirds" },
 	L = { "right", "rightThird", "rightTwoThirds" },
-	C = { "centerTwoThirds", "centerThird" },
+})
+
+window.bindCycles(key.hyperShift, {
+	M = { "centerTwoThirds", "centerThird" },
 })
