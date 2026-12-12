@@ -7,7 +7,7 @@ hs.hotkey.bind({ "cmd", "alt" }, "l", hs.caffeinate.lockScreen)
 
 apps.bindApps(key.hyper, {
 	E = "Finder",
-	B = "Firefox",
+	B = "Google Chrome",
 	A = "Claude",
 	D = "Discord",
 	S = "Music",
