@@ -20,9 +20,15 @@ M.units = {
 	rightTwoThirds = hs.geometry.rect(1 / 3, 0, 2 / 3, 1),
 }
 
+---@class WindowGapSides
+---@field top? number
+---@field right? number
+---@field bottom? number
+---@field left? number
+
 ---@class WindowGaps
 ---@field inner number Pixels between adjacent windows
----@field outer number Pixels between windows and the screen edges
+---@field outer number|WindowGapSides Pixels between windows and the screen edges; a number for all sides, or per side (missing sides are 0)
 
 ---@type WindowGaps
 M.gaps = { inner = 8, outer = 8 }
@@ -36,9 +42,14 @@ local function focused() return hs.window.focusedWindow() end
 ---@return hs.geometry
 local function gappedFrame(screen, unit)
 	local s = screen:frame() -- excludes menu bar and Dock
-	local outer, half = M.gaps.outer, M.gaps.inner / 2
-	local w, h = s.w - 2 * outer, s.h - 2 * outer
-	local f = hs.geometry.rect(s.x + outer + unit.x * w, s.y + outer + unit.y * h, unit.w * w, unit.h * h)
+	local o = M.gaps.outer
+	if type(o) == "number" then
+		o = { top = o, right = o, bottom = o, left = o }
+	end
+	local top, right, bottom, left = o.top or 0, o.right or 0, o.bottom or 0, o.left or 0
+	local half = M.gaps.inner / 2
+	local w, h = s.w - left - right, s.h - top - bottom
+	local f = hs.geometry.rect(s.x + left + unit.x * w, s.y + top + unit.y * h, unit.w * w, unit.h * h)
 
 	-- split the inner gap across edges that face another tile, not the screen edge
 	local eps = 0.001

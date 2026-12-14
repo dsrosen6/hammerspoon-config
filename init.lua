@@ -24,7 +24,7 @@ apps.bindApps(key.hyperShift, {
 	Return = "Ghostty",
 })
 
-window.gaps = { inner = 10, outer = 12 }
+window.gaps = { inner = 10, outer = { top = 6, right = 12, bottom = 12, left = 12 } }
 window.bindUnits(key.hyper, {
 	M = "max",
 })
