@@ -7,6 +7,11 @@ local window = require("window")
 hs.hotkey.bind(key.hyperShift, "r", hs.reload)
 hs.hotkey.bind({ "cmd", "alt" }, "l", hs.caffeinate.lockScreen)
 hs.hotkey.bind(key.hyper, "c", clipboard.open)
+hs.hotkey.bind(key.hyperShift, "d", function()
+	hs.osascript.applescript(
+		'tell application "System Events" to tell dock preferences to set autohide to not autohide'
+	)
+end)
 
 apps.bindApps(key.hyper, {
 	E = "Finder",
